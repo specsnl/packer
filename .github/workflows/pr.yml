@@ -25,7 +25,7 @@ jobs:
 
   build:
     name: Build
-    uses: specsnl/github-actions/.github/workflows/build.yml@3.1.0
+    uses: specsnl/github-actions/.github/workflows/build.yml@6f40de32654ae718d09b81730fa0ad3b95d4f804
     needs: linting
     strategy:
       fail-fast: false
@@ -39,6 +39,9 @@ jobs:
       runs-on: ${{ matrix.runs-on.os }}
       platform: ${{ matrix.runs-on.platform }}
       image-name: ghcr.io/${{ github.repository }}
+    secrets:
+      build-secrets: |
+        github_token=${{ secrets.GITHUB_TOKEN }}
 
   merge:
     name: Merge
