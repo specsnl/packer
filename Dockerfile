@@ -12,7 +12,8 @@ ENV PACKER_PLUGIN_PATH=${PACKER_CONFIG_DIR}/plugins
 
 COPY --from=packer /bin/packer /bin/packer
 
-RUN packer plugins install github.com/hashicorp/docker \
+RUN --mount=type=secret,id=github_token,env=PACKER_GITHUB_API_TOKEN,required=false \
+    packer plugins install github.com/hashicorp/docker \
     && packer plugins install github.com/hashicorp/ansible \
     && packer plugins install github.com/UpCloudLtd/upcloud
 

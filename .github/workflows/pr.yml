@@ -25,7 +25,7 @@ jobs:
 
   build:
     name: Build
-    uses: specsnl/github-actions/.github/workflows/build.yml@3.1.0
+    uses: specsnl/github-actions/.github/workflows/build.yml@3.2.0
     needs: linting
     strategy:
       fail-fast: false
@@ -39,10 +39,13 @@ jobs:
       runs-on: ${{ matrix.runs-on.os }}
       platform: ${{ matrix.runs-on.platform }}
       image-name: ghcr.io/${{ github.repository }}
+    secrets:
+      build-secrets: |
+        github_token=${{ secrets.GITHUB_TOKEN }}
 
   merge:
     name: Merge
-    uses: specsnl/github-actions/.github/workflows/merge.yml@3.1.0
+    uses: specsnl/github-actions/.github/workflows/merge.yml@3.2.0
     needs: build
     with:
       runs-on: ubuntu-26.04
