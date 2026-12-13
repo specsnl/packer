@@ -26,7 +26,7 @@ jobs:
 
   build:
     name: Build
-    uses: specsnl/github-actions/.github/workflows/build.yml@6f40de32654ae718d09b81730fa0ad3b95d4f804
+    uses: specsnl/github-actions/.github/workflows/build.yml@3.2.0
     needs: linting
     strategy:
       fail-fast: false
@@ -46,7 +46,7 @@ jobs:
 
   merge:
     name: Merge
-    uses: specsnl/github-actions/.github/workflows/merge.yml@3.1.0
+    uses: specsnl/github-actions/.github/workflows/merge.yml@3.2.0
     needs: build
     with:
       runs-on: ubuntu-26.04
